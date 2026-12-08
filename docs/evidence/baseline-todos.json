@@ -1,0 +1,51 @@
+[
+  {
+    "id": "d374dd29-130d-40a1-8321-7262c0ff59da",
+    "title": "Baseline-20261208-134958-5",
+    "done": false,
+    "createdAt": "2026-12-08T12:49:59.053178Z",
+    "updatedAt": "2026-12-08T12:49:59.053178Z"
+  },
+  {
+    "id": "76482b57-25c9-4b81-909a-d63bfd6a39d2",
+    "title": "Baseline-20261208-134958-4",
+    "done": false,
+    "createdAt": "2026-12-08T12:49:59.014005Z",
+    "updatedAt": "2026-12-08T12:49:59.014005Z"
+  },
+  {
+    "id": "9cf06fd5-a70c-4425-94ca-ad89e445ac13",
+    "title": "Baseline-20261208-134958-3",
+    "done": false,
+    "createdAt": "2026-12-08T12:49:58.971753Z",
+    "updatedAt": "2026-12-08T12:49:58.971753Z"
+  },
+  {
+    "id": "2b99861e-d2af-4bf0-a936-1d720ca777de",
+    "title": "Baseline-20261208-134958-2",
+    "done": false,
+    "createdAt": "2026-12-08T12:49:58.929369Z",
+    "updatedAt": "2026-12-08T12:49:58.929369Z"
+  },
+  {
+    "id": "e2f4d968-bd12-4279-b559-ff8be27c904a",
+    "title": "Baseline-20261208-134958-1",
+    "done": false,
+    "createdAt": "2026-12-08T12:49:58.884425Z",
+    "updatedAt": "2026-12-08T12:49:58.884425Z"
+  },
+  {
+    "id": "6825a176-90a4-41a2-9faf-076aecbe3f62",
+    "title": "JetStream implementieren",
+    "done": false,
+    "createdAt": "2026-12-08T12:36:44.390176Z",
+    "updatedAt": "2026-12-08T12:36:44.390176Z"
+  },
+  {
+    "id": "58b09d64-dcda-4801-89b4-56c2325ba1bc",
+    "title": "Laborprojekt vorbereiten",
+    "done": true,
+    "createdAt": "2026-12-08T12:36:15.217443Z",
+    "updatedAt": "2026-12-08T12:36:52.461549Z"
+  }
+]

@@ -1,0 +1,3 @@
+NAME                        READY   STATUS    RESTARTS   AGE
+nats-0                      2/2     Running   0          21m
+nats-box-85f85d54b9-58hjd   1/1     Running   0          21m

@@ -1,0 +1,9 @@
+NAME                                            READY   STATUS    RESTARTS   AGE
+todo-system-activity-service-7dbfb7f556-snmgt   1/1     Running   0          17m
+todo-system-activity-service-7dbfb7f556-ws5tj   1/1     Running   0          17m
+todo-system-frontend-7fbc6494bd-4fqpq           1/1     Running   0          17m
+todo-system-frontend-7fbc6494bd-xdf9j           1/1     Running   0          17m
+todo-system-nats-57bd64d56c-dj7d9               1/1     Running   0          17m
+todo-system-postgres-0                          1/1     Running   0          17m
+todo-system-todo-service-6d48797547-54t5d       1/1     Running   0          17m
+todo-system-todo-service-6d48797547-bksg8       1/1     Running   0          17m

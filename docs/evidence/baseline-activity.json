@@ -1,0 +1,52 @@
+[
+  {
+    "id": 5,
+    "type": "todo.deleted",
+    "todoId": "d824a34c-92d3-46b2-838e-1cb8ab118e32",
+    "title": "Kubernetes kennenlernen",
+    "source": "/todo-service/todo-system-todo-service-6d48797547-bksg8",
+    "occurredAt": "2026-12-08T12:37:11.409128Z",
+    "receivedBy": "todo-system-activity-service-7dbfb7f556-ws5tj",
+    "receivedAt": "2026-12-08T12:37:11.444356Z"
+  },
+  {
+    "id": 4,
+    "type": "todo.completed",
+    "todoId": "58b09d64-dcda-4801-89b4-56c2325ba1bc",
+    "title": "Laborprojekt vorbereiten",
+    "source": "/todo-service/todo-system-todo-service-6d48797547-bksg8",
+    "occurredAt": "2026-12-08T12:36:52.461752Z",
+    "receivedBy": "todo-system-activity-service-7dbfb7f556-snmgt",
+    "receivedAt": "2026-12-08T12:36:52.514421Z"
+  },
+  {
+    "id": 3,
+    "type": "todo.created",
+    "todoId": "6825a176-90a4-41a2-9faf-076aecbe3f62",
+    "title": "JetStream implementieren",
+    "source": "/todo-service/todo-system-todo-service-6d48797547-54t5d",
+    "occurredAt": "2026-12-08T12:36:44.391733Z",
+    "receivedBy": "todo-system-activity-service-7dbfb7f556-snmgt",
+    "receivedAt": "2026-12-08T12:36:44.413210Z"
+  },
+  {
+    "id": 2,
+    "type": "todo.created",
+    "todoId": "d824a34c-92d3-46b2-838e-1cb8ab118e32",
+    "title": "Kubernetes kennenlernen",
+    "source": "/todo-service/todo-system-todo-service-6d48797547-54t5d",
+    "occurredAt": "2026-12-08T12:36:34.905337Z",
+    "receivedBy": "todo-system-activity-service-7dbfb7f556-snmgt",
+    "receivedAt": "2026-12-08T12:36:35.703114Z"
+  },
+  {
+    "id": 1,
+    "type": "todo.created",
+    "todoId": "58b09d64-dcda-4801-89b4-56c2325ba1bc",
+    "title": "Laborprojekt vorbereiten",
+    "source": "/todo-service/todo-system-todo-service-6d48797547-bksg8",
+    "occurredAt": "2026-12-08T12:36:15.402632Z",
+    "receivedBy": "todo-system-activity-service-7dbfb7f556-ws5tj",
+    "receivedAt": "2026-12-08T12:36:16.269309Z"
+  }
+]

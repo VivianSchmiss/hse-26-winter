@@ -1,0 +1,2 @@
+NAME             STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+nats-js-nats-0   Bound    pvc-725ffa02-7153-4cdd-a96a-02361cd14203   1Gi        RWO            standard       <unset>                 21m
