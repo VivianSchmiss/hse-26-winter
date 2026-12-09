@@ -1,0 +1,47 @@
+{
+  "config": {
+    "name": "TODO_EVENTS",
+    "subjects": [
+      "todo.\u003e"
+    ],
+    "retention": "limits",
+    "max_consumers": -1,
+    "max_msgs_per_subject": -1,
+    "max_msgs": -1,
+    "max_bytes": 104857600,
+    "max_age": 604800000000000,
+    "max_msg_size": -1,
+    "storage": "file",
+    "discard": "old",
+    "num_replicas": 1,
+    "duplicate_window": 120000000000,
+    "sealed": false,
+    "deny_delete": false,
+    "deny_purge": false,
+    "allow_rollup_hdrs": false,
+    "allow_direct": true,
+    "mirror_direct": false,
+    "metadata": {
+      "_nats.level": "5",
+      "_nats.req.level": "0",
+      "_nats.ver": "2.15.3"
+    },
+    "consumer_limits": {}
+  },
+  "created": "2026-12-09T19:03:52.306987008Z",
+  "state": {
+    "messages": 9,
+    "bytes": 3547,
+    "first_seq": 1,
+    "first_ts": "2026-12-09T19:28:15.602926613Z",
+    "last_seq": 9,
+    "last_ts": "2026-12-09T19:32:56.804071647Z",
+    "num_subjects": 1,
+    "consumer_count": 1
+  },
+  "cluster": {
+    "leader": "nats-0"
+  },
+  "ts": "2026-12-09T19:33:24.554448469Z"
+}
+

@@ -1,0 +1,3 @@
+NAME                           STATUS   ROLES           AGE   VERSION
+todo-lab-fresh-control-plane   Ready    control-plane   16m   v1.37.0
+todo-lab-fresh-worker          Ready    <none>          16m   v1.37.0

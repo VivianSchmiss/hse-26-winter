@@ -1,0 +1,13 @@
+{
+  "specversion": "1.0",
+  "id": "ebe324c2-e21a-4548-b555-a52ee2f78c31",
+  "source": "/todo-service/todo-system-todo-service-557b5c9b79-jd2qw",
+  "type": "todo.created",
+  "time": "2026-12-09T19:32:41.739721819Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "todoId": "6e037d51-d5b3-43f9-b880-15f8343547e3",
+    "title": "Test-Duplicate-20261209-203237-183480",
+    "done": false
+  }
+}

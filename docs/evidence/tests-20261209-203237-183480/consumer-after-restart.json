@@ -1,0 +1,37 @@
+{
+  "stream_name": "TODO_EVENTS",
+  "name": "ACTIVITY_SERVICE",
+  "config": {
+    "ack_policy": "explicit",
+    "ack_wait": 30000000000,
+    "deliver_policy": "all",
+    "durable_name": "ACTIVITY_SERVICE",
+    "name": "ACTIVITY_SERVICE",
+    "filter_subject": "todo.\u003e",
+    "max_ack_pending": 1000,
+    "max_deliver": -1,
+    "max_waiting": 512,
+    "replay_policy": "instant",
+    "num_replicas": 0,
+    "metadata": {
+      "_nats.level": "5",
+      "_nats.req.level": "0",
+      "_nats.ver": "2.15.3"
+    },
+    "pause_until": "0001-01-01T00:00:00Z"
+  },
+  "created": "2026-12-09T19:03:54.043004088Z",
+  "delivered": {
+    "consumer_seq": 8,
+    "stream_seq": 8
+  },
+  "ack_floor": {
+    "consumer_seq": 8,
+    "stream_seq": 8
+  },
+  "num_ack_pending": 0,
+  "num_redelivered": 0,
+  "num_waiting": 0,
+  "num_pending": 1,
+  "ts": "2026-12-09T19:33:25.525711299Z"
+}

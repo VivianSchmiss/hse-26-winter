@@ -1,0 +1,123 @@
+========================================
+  JetStream Reliability Tests
+========================================
+
+Deploying JetStream mode...
+========================================
+  Deploying NATS JetStream
+========================================
+Release "todo-system" has been upgraded. Happy Helming!
+NAME: todo-system
+LAST DEPLOYED: Wed Dec  9 20:32:38 2026
+NAMESPACE: todo
+STATUS: deployed
+REVISION: 7
+DESCRIPTION: Upgrade complete
+NOTES:
+TODO system 0.1.0 — release "todo-system", revision 7, namespace "todo".
+
+Status:
+  helm status todo-system -n todo
+  kubectl -n todo get pods -l app.kubernetes.io/instance=todo-system
+
+Open the frontend:
+  NodePort 30080 on any node.
+  kind lecture cluster: http://localhost:8080
+
+Check the deployed system:
+  helm test todo-system -n todo
+NAME                                            READY   STATUS    RESTARTS        AGE
+todo-system-activity-service-8587879688-dpbrp   1/1     Running   0               3m59s
+todo-system-activity-service-8587879688-s4gxc   1/1     Running   0               3m58s
+todo-system-frontend-7fbc6494bd-4mjqd           1/1     Running   0               18m
+todo-system-frontend-7fbc6494bd-fg6g4           1/1     Running   0               18m
+todo-system-postgres-0                          1/1     Running   0               18m
+todo-system-todo-service-557b5c9b79-jd2qw       1/1     Running   1 (6m25s ago)   7m31s
+todo-system-todo-service-557b5c9b79-qgb8j       1/1     Running   0               5m30s
+NAME                        READY   STATUS    RESTARTS   AGE
+nats-0                      2/2     Running   0          29m
+nats-box-85f85d54b9-pn79m   1/1     Running   0          29m
+
+JetStream deployment completed.
+Frontend: http://localhost:8081
+
+========================================
+  T04: Duplicate Event Handling
+========================================
+{"id":"6e037d51-d5b3-43f9-b880-15f8343547e3","title":"Test-Duplicate-20261209-203237-183480","done":false,"createdAt":"2026-12-09T19:32:41.731997179Z","updatedAt":"2026-12-09T19:32:41.731997179Z"}Original event successfully processed.
+Original stream sequence: 7
+Publishing the same event again...
+{"stream":"TODO_EVENTS","seq":8}
+
+
+Expected activity records: 1
+Actual activity records: 1
+T04: PASS
+
+========================================
+  T05: Broker Persistence
+========================================
+Stopping activity-service...
+Release "todo-system" has been upgraded. Happy Helming!
+NAME: todo-system
+LAST DEPLOYED: Wed Dec  9 20:32:46 2026
+NAMESPACE: todo
+STATUS: deployed
+REVISION: 8
+DESCRIPTION: Upgrade complete
+NOTES:
+TODO system 0.1.0 — release "todo-system", revision 8, namespace "todo".
+
+Status:
+  helm status todo-system -n todo
+  kubectl -n todo get pods -l app.kubernetes.io/instance=todo-system
+
+Open the frontend:
+  NodePort 30080 on any node.
+  kind lecture cluster: http://localhost:8080
+
+Check the deployed system:
+  helm test todo-system -n todo
+Creating a task while consumer is offline...
+{"id":"b0d48f15-f8d8-4d67-bb96-c81619c26a60","title":"Test-Persistence-20261209-203237-183480","done":false,"createdAt":"2026-12-09T19:32:56.778455212Z","updatedAt":"2026-12-09T19:32:56.778455212Z"}Stored messages before restart: 9
+Pending messages: 1
+Restarting NATS broker pod...
+pod "nats-0" deleted from messaging namespace
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+Checking JetStream availability...
+Stored messages after restart: 9
+Pending messages after restart: 1
+Restoring activity-service...
+Release "todo-system" has been upgraded. Happy Helming!
+NAME: todo-system
+LAST DEPLOYED: Wed Dec  9 20:33:26 2026
+NAMESPACE: todo
+STATUS: deployed
+REVISION: 9
+DESCRIPTION: Upgrade complete
+NOTES:
+TODO system 0.1.0 — release "todo-system", revision 9, namespace "todo".
+
+Status:
+  helm status todo-system -n todo
+  kubectl -n todo get pods -l app.kubernetes.io/instance=todo-system
+
+Open the frontend:
+  NodePort 30080 on any node.
+  kind lecture cluster: http://localhost:8080
+
+Check the deployed system:
+  helm test todo-system -n todo
+Recovered activity records: 1
+T05: PASS
+
+========================================
+  FINAL TEST RESULTS
+========================================
+T04 - Duplicate Event Handling: PASS
+T05 - Broker Persistence:       PASS
+
+Overall result: PASS
+Evidence saved to: ../docs/evidence/tests-20261209-203237-183480
+All reliability tests completed.
