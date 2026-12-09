@@ -1,0 +1,11 @@
+# Local lecture cluster: one control-plane and one worker node.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      # The frontend NodePort Service (helm/environments/kind.yaml) becomes http://localhost:8080.
+      - containerPort: 30080
+        hostPort: 8081
+        protocol: TCP
+  - role: worker

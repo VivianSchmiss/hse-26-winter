@@ -5,7 +5,9 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 
-CONTEXT="kind-todo-lecture"
+CLUSTER="${CLUSTER:-todo-lecture}"
+CONTEXT="kind-$CLUSTER"
+BASE_URL="${BASE_URL:-http://localhost:8080}"
 
 echo "========================================"
 echo "  Deploying NATS JetStream"
@@ -29,4 +31,4 @@ kubectl --context "$CONTEXT" \
 
 echo
 echo "JetStream deployment completed."
-echo "Frontend: http://localhost:8080"
+echo "Frontend: $BASE_URL"

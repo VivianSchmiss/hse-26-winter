@@ -5,9 +5,10 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 
-CONTEXT="kind-todo-lecture"
+CLUSTER="${CLUSTER:-todo-lecture}"
+CONTEXT="kind-$CLUSTER"
 NAMESPACE="todo"
-BASE_URL="http://localhost:8080"
+BASE_URL="${BASE_URL:-http://localhost:8080}"
 
 EVENT_COUNT=5
 RECOVERY_TIMEOUT=90

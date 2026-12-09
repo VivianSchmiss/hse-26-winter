@@ -5,8 +5,9 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 
-CONTEXT="kind-todo-lecture"
-BASE_URL="http://localhost:8080"
+CLUSTER="${CLUSTER:-todo-lecture}"
+CONTEXT="kind-$CLUSTER"
+BASE_URL="${BASE_URL:-http://localhost:8080}"
 
 RUN_ID="$(date +%Y%m%d-%H%M%S)-$$"
 EVIDENCE_DIR="../docs/evidence/tests-$RUN_ID"

@@ -6,8 +6,9 @@ set -euo pipefail
 # Always run from the todo-system directory.
 cd "$(dirname "$0")/../.."
 
-CLUSTER="todo-lecture"
-CONTEXT="kind-todo-lecture"
+CLUSTER="${CLUSTER:-todo-lecture}"
+CONTEXT="kind-$CLUSTER"
+KIND_CONFIG="${KIND_CONFIG:-infra/kind/kind-config.yaml}"
 NATS_CHART_VERSION="2.15.3"
 APP_VERSION="0.3.0"
 
@@ -42,7 +43,7 @@ if kind get clusters | grep -qx "$CLUSTER"; then
 else
     kind create cluster \
         --name "$CLUSTER" \
-        --config infra/kind/kind-config.yaml
+        --config "$KIND_CONFIG"
 fi
 
 kubectl --context "$CONTEXT" wait \
