@@ -1,0 +1,24 @@
+Information for Consumer TODO_EVENTS > ACTIVITY_SERVICE created 2026-12-08 14:24:27
+
+Configuration:
+
+                    Name: ACTIVITY_SERVICE
+               Pull Mode: true
+          Filter Subject: todo.>
+          Deliver Policy: All
+              Ack Policy: Explicit
+                Ack Wait: 30.00s
+           Replay Policy: Instant
+         Max Ack Pending: 1,000
+       Max Waiting Pulls: 512
+
+State:
+
+            Host Version: 2.15.3
+      Required API Level: 0 hosted at level 5
+  Last Delivered Message: Consumer sequence: 8 Stream sequence: 8 Last delivery: 2m7s ago
+    Acknowledgment Floor: Consumer sequence: 8 Stream sequence: 8 Last Ack: 2m6s ago
+        Outstanding Acks: 0 out of maximum 1,000
+    Redelivered Messages: 0
+    Unprocessed Messages: 0
+           Waiting Pulls: 2 of maximum 512

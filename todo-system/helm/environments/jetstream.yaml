@@ -1,0 +1,22 @@
+# JetStream environment configuration
+# Used together with kind.yaml.
+
+nats:
+  enabled: false
+  externalUrl: "nats://nats.messaging.svc.cluster.local:4222"
+
+todoService:
+  image:
+    tag: "0.3.0"
+
+  extraEnv:
+    - name: APP_JETSTREAM_ENABLED
+      value: "true"
+
+activityService:
+  image:
+    tag: "0.3.0"
+
+  extraEnv:
+    - name: APP_JETSTREAM_ENABLED
+      value: "true"

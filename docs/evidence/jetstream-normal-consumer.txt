@@ -1,0 +1,3 @@
+[pod/todo-system-activity-service-8587879688-4zv85/activity-service] 2026-12-09T11:25:43.248Z  INFO 1 --- [activity-service] [pool-4-thread-1] d.activity.events.TodoEventSubscriber    : JetStream acknowledged event cb824f8b-94a6-4cab-b577-8c1624f75e97
+[pod/todo-system-activity-service-8587879688-9vdrd/activity-service] 2026-12-09T11:25:42.610Z  INFO 1 --- [activity-service] [pool-4-thread-1] d.activity.events.TodoEventSubscriber    : JetStream acknowledged event ffd4d14d-0bf3-4d07-9e85-ec2947a5c0e8
+[pod/todo-system-activity-service-8587879688-9vdrd/activity-service] 2026-12-09T11:25:42.664Z  INFO 1 --- [activity-service] [pool-4-thread-1] d.activity.events.TodoEventSubscriber    : JetStream acknowledged event 0b658aa5-f3aa-4e76-a730-3ecddf573c61

@@ -1,0 +1,31 @@
+NATS JetStream Laboratory Project
+Before/After Comparison
+
+Baseline Test - Core NATS
+Date: 2026-12-08
+Created TODOs: 5
+Recorded Activities: 0
+Lost Events: 5
+Delivery Rate: 0%
+Message Loss Rate: 100%
+
+Normal Operation - JetStream
+Date: 2026-12-09
+Created TODOs: 3
+Recorded Activities: 3
+Lost Events: 0
+Delivery Rate: 100%
+
+Outage Test - JetStream
+Date: 2026-12-09
+Created TODOs: 5
+Pending Events During Outage: 5
+Recorded Activities After Recovery: 5
+Lost Events: 0
+Delivery Rate: 100%
+Message Loss Rate: 0%
+
+Conclusion:
+JetStream successfully preserved all five events
+during the simulated activity-service outage.
+All events were processed after service recovery.
