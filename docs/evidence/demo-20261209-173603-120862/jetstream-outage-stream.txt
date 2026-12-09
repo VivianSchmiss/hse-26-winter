@@ -1,0 +1,42 @@
+Information for Stream TODO_EVENTS created 2026-12-08 14:22:03
+
+                     Subjects: todo.>
+                     Replicas: 1
+                      Storage: File
+
+Options:
+
+                    Retention: Limits
+              Acknowledgments: true
+               Discard Policy: Old
+             Duplicate Window: 2m0s
+                   Direct Get: true
+  Allows Atomic Batch Publish: false
+    Allows Fast Batch Publish: false
+              Allows Counters: false
+            Allows Msg Delete: true
+       Allows Per-Message TTL: false
+                 Allows Purge: true
+             Allows Schedules: false
+               Allows Rollups: false
+
+Limits:
+
+             Maximum Messages: unlimited
+          Maximum Per Subject: unlimited
+                Maximum Bytes: 100 MiB
+                  Maximum Age: 7d0h0m0s
+         Maximum Message Size: unlimited
+            Maximum Consumers: unlimited
+
+State:
+
+                 Host Version: 2.15.3
+           Required API Level: 0 hosted at level 5
+                     Messages: 14
+                        Bytes: 5.3 KiB
+               First Sequence: 1 @ 2026-12-09 11:25:42
+                Last Sequence: 14 @ 2026-12-09 16:46:38
+             Active Consumers: 1
+           Number of Subjects: 1
+

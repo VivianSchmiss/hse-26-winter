@@ -1,0 +1,3 @@
+{"type":"io.nats.jetstream.api.v1.stream_msg_get_response","message":{"subject":"todo.created","seq":15,"data":"eyJzcGVjdmVyc2lvbiI6IjEuMCIsImlkIjoiMzkxNDQ5MmQtNDI4Mi00YTAzLWI5ZGUtMzk1MWFjMDZjODIyIiwic291cmNlIjoiL3RvZG8tc2VydmljZS90b2RvLXN5c3RlbS10b2RvLXNlcnZpY2UtNTU3YjVjOWI3OS10MmhjNSIsInR5cGUiOiJ0b2RvLmNyZWF0ZWQiLCJ0aW1lIjoiMjAyNi0xMi0wOVQxNjo1NToyNy41MDczMzIyOTlaIiwiZGF0YWNvbnRlbnR0eXBlIjoiYXBwbGljYXRpb24vanNvbiIsImRhdGEiOnsidG9kb0lkIjoiYTg4Y2YxM2ItMDE3NC00YWEwLThhZjEtNDBhMTM5NjA1NjU1IiwidGl0bGUiOiJUZXN0LUR1cGxpY2F0ZS0yMDI2MTIwOS0xNzU1MjMtMTI3OTM2IiwiZG9uZSI6ZmFsc2V9fQ==","time":"2026-12-09T16:55:27.523111717Z"}}
+
+

@@ -1,0 +1,422 @@
+========================================
+  NATS JetStream Reliability Demo
+========================================
+Run ID: 20261209-173603-120862
+Test events per mode: 5
+
+========================================
+  TEST 1: CORE NATS
+========================================
+========================================
+  Deploying Core NATS Baseline
+========================================
+Release "todo-system" has been upgraded. Happy Helming!
+NAME: todo-system
+LAST DEPLOYED: Wed Dec  9 17:36:05 2026
+NAMESPACE: todo
+STATUS: deployed
+REVISION: 11
+DESCRIPTION: Upgrade complete
+NOTES:
+TODO system 0.1.0 — release "todo-system", revision 11, namespace "todo".
+
+Status:
+  helm status todo-system -n todo
+  kubectl -n todo get pods -l app.kubernetes.io/instance=todo-system
+
+Open the frontend:
+  NodePort 30080 on any node.
+  kind lecture cluster: http://localhost:8080
+
+Check the deployed system:
+  helm test todo-system -n todo
+NAME                                            READY   STATUS        RESTARTS        AGE
+todo-system-activity-service-64bb6b5b74-4kjsp   1/1     Running       3 (115s ago)    5m14s
+todo-system-activity-service-64bb6b5b74-t6bh6   1/1     Running       0               57s
+todo-system-activity-service-8587879688-xkrbp   1/1     Terminating   0               26m
+todo-system-frontend-7fbc6494bd-4fqpq           1/1     Running       1 (5h45m ago)   28h
+todo-system-frontend-7fbc6494bd-xdf9j           1/1     Running       1 (5h45m ago)   28h
+todo-system-nats-57bd64d56c-bwlmv               1/1     Running       0               5m14s
+todo-system-postgres-0                          1/1     Running       1 (5h45m ago)   28h
+todo-system-todo-service-779944dfb5-6tmjt       1/1     Running       1 (2m1s ago)    3m7s
+todo-system-todo-service-779944dfb5-vpjfz       1/1     Running       1 (4m7s ago)    5m13s
+
+Core NATS baseline deployed.
+Frontend: http://localhost:8080
+deployment "todo-system-todo-service" successfully rolled out
+deployment "todo-system-activity-service" successfully rolled out
+Checking normal message delivery...
+{
+  "id": "e6b97d18-529b-4321-ace4-5b45fdf8c90c",
+  "title": "Demo-Control-Core-20261209-173603-120862-control",
+  "done": false,
+  "createdAt": "2026-12-09T16:41:22.812287225Z",
+  "updatedAt": "2026-12-09T16:41:22.812287225Z"
+}
+Created: Demo-Control-Core-20261209-173603-120862-control
+Control message successfully delivered.
+
+Stopping activity-service...
+Release "todo-system" has been upgraded. Happy Helming!
+NAME: todo-system
+LAST DEPLOYED: Wed Dec  9 17:41:26 2026
+NAMESPACE: todo
+STATUS: deployed
+REVISION: 12
+DESCRIPTION: Upgrade complete
+NOTES:
+TODO system 0.1.0 — release "todo-system", revision 12, namespace "todo".
+
+Status:
+  helm status todo-system -n todo
+  kubectl -n todo get pods -l app.kubernetes.io/instance=todo-system
+
+Open the frontend:
+  NodePort 30080 on any node.
+  kind lecture cluster: http://localhost:8080
+
+Check the deployed system:
+  helm test todo-system -n todo
+Activity-service completely stopped.
+
+Creating tasks during outage...
+{
+  "id": "faf92e93-c6c6-4d78-b411-f0986bd9d780",
+  "title": "Demo-Core-20261209-173603-120862-1",
+  "done": false,
+  "createdAt": "2026-12-09T16:41:37.055495355Z",
+  "updatedAt": "2026-12-09T16:41:37.055495355Z"
+}
+Created: Demo-Core-20261209-173603-120862-1
+{
+  "id": "12f06c9e-4d5d-4dd1-b7e0-3f5a321e86f3",
+  "title": "Demo-Core-20261209-173603-120862-2",
+  "done": false,
+  "createdAt": "2026-12-09T16:41:37.500643070Z",
+  "updatedAt": "2026-12-09T16:41:37.500643070Z"
+}
+Created: Demo-Core-20261209-173603-120862-2
+{
+  "id": "c0f80c0f-5bc7-4367-8ffd-7281dc694a00",
+  "title": "Demo-Core-20261209-173603-120862-3",
+  "done": false,
+  "createdAt": "2026-12-09T16:41:37.990785371Z",
+  "updatedAt": "2026-12-09T16:41:37.990785371Z"
+}
+Created: Demo-Core-20261209-173603-120862-3
+{
+  "id": "30aa827c-df59-42af-9255-bb45f00f5eb9",
+  "title": "Demo-Core-20261209-173603-120862-4",
+  "done": false,
+  "createdAt": "2026-12-09T16:41:38.116154042Z",
+  "updatedAt": "2026-12-09T16:41:38.116154042Z"
+}
+Created: Demo-Core-20261209-173603-120862-4
+{
+  "id": "240887c7-1319-49fc-8bbd-eec332d39b6e",
+  "title": "Demo-Core-20261209-173603-120862-5",
+  "done": false,
+  "createdAt": "2026-12-09T16:41:38.228939160Z",
+  "updatedAt": "2026-12-09T16:41:38.228939160Z"
+}
+Created: Demo-Core-20261209-173603-120862-5
+
+Restoring activity-service...
+Release "todo-system" has been upgraded. Happy Helming!
+NAME: todo-system
+LAST DEPLOYED: Wed Dec  9 17:41:39 2026
+NAMESPACE: todo
+STATUS: deployed
+REVISION: 13
+DESCRIPTION: Upgrade complete
+NOTES:
+TODO system 0.1.0 — release "todo-system", revision 13, namespace "todo".
+
+Status:
+  helm status todo-system -n todo
+  kubectl -n todo get pods -l app.kubernetes.io/instance=todo-system
+
+Open the frontend:
+  NodePort 30080 on any node.
+  kind lecture cluster: http://localhost:8080
+
+Check the deployed system:
+  helm test todo-system -n todo
+deployment "todo-system-todo-service" successfully rolled out
+deployment "todo-system-activity-service" successfully rolled out
+Checking normal message delivery...
+{
+  "id": "50cc55dc-b795-47f5-a6ea-f005caec118b",
+  "title": "Demo-Recovered-Core-20261209-173603-120862-control",
+  "done": false,
+  "createdAt": "2026-12-09T16:42:42.268603496Z",
+  "updatedAt": "2026-12-09T16:42:42.268603496Z"
+}
+Created: Demo-Recovered-Core-20261209-173603-120862-control
+Control message successfully delivered.
+
+Core NATS results:
+Tasks created: 5
+Activities received: 0
+Missing events: 5
+
+========================================
+  TEST 2: NATS JETSTREAM
+========================================
+========================================
+  Deploying NATS JetStream
+========================================
+Release "todo-system" has been upgraded. Happy Helming!
+NAME: todo-system
+LAST DEPLOYED: Wed Dec  9 17:43:08 2026
+NAMESPACE: todo
+STATUS: deployed
+REVISION: 14
+DESCRIPTION: Upgrade complete
+NOTES:
+TODO system 0.1.0 — release "todo-system", revision 14, namespace "todo".
+
+Status:
+  helm status todo-system -n todo
+  kubectl -n todo get pods -l app.kubernetes.io/instance=todo-system
+
+Open the frontend:
+  NodePort 30080 on any node.
+  kind lecture cluster: http://localhost:8080
+
+Check the deployed system:
+  helm test todo-system -n todo
+NAME                                            READY   STATUS        RESTARTS        AGE
+todo-system-activity-service-64bb6b5b74-fpqgm   1/1     Terminating   0               4m35s
+todo-system-activity-service-8587879688-kzcsk   1/1     Running       0               64s
+todo-system-activity-service-8587879688-n94cv   1/1     Running       1 (119s ago)    3m6s
+todo-system-frontend-7fbc6494bd-4fqpq           1/1     Running       1 (5h49m ago)   28h
+todo-system-frontend-7fbc6494bd-xdf9j           1/1     Running       1 (5h49m ago)   28h
+todo-system-postgres-0                          1/1     Running       1 (5h49m ago)   28h
+todo-system-todo-service-557b5c9b79-7v2xw       1/1     Running       0               61s
+todo-system-todo-service-557b5c9b79-t2hc5       1/1     Running       1 (2m ago)      3m6s
+todo-system-todo-service-779944dfb5-6tmjt       1/1     Terminating   1 (6m56s ago)   8m2s
+NAME                        READY   STATUS    RESTARTS        AGE
+nats-0                      2/2     Running   2 (5h49m ago)   26h
+nats-box-85f85d54b9-58hjd   1/1     Running   1 (5h49m ago)   26h
+
+JetStream deployment completed.
+Frontend: http://localhost:8080
+deployment "todo-system-todo-service" successfully rolled out
+deployment "todo-system-activity-service" successfully rolled out
+Checking normal message delivery...
+{
+  "id": "804551d0-83cc-4d4d-b43b-fedf4cb325ee",
+  "title": "Demo-Control-JetStream-20261209-173603-120862-control",
+  "done": false,
+  "createdAt": "2026-12-09T16:46:17.811559704Z",
+  "updatedAt": "2026-12-09T16:46:17.811559704Z"
+}
+Created: Demo-Control-JetStream-20261209-173603-120862-control
+Control message successfully delivered.
+
+Stopping activity-service...
+Release "todo-system" has been upgraded. Happy Helming!
+NAME: todo-system
+LAST DEPLOYED: Wed Dec  9 17:46:27 2026
+NAMESPACE: todo
+STATUS: deployed
+REVISION: 15
+DESCRIPTION: Upgrade complete
+NOTES:
+TODO system 0.1.0 — release "todo-system", revision 15, namespace "todo".
+
+Status:
+  helm status todo-system -n todo
+  kubectl -n todo get pods -l app.kubernetes.io/instance=todo-system
+
+Open the frontend:
+  NodePort 30080 on any node.
+  kind lecture cluster: http://localhost:8080
+
+Check the deployed system:
+  helm test todo-system -n todo
+Activity-service completely stopped.
+
+Creating tasks during outage...
+{
+  "id": "7ab4c88f-9596-445d-87d3-24a07f1b7a1b",
+  "title": "Demo-JetStream-20261209-173603-120862-1",
+  "done": false,
+  "createdAt": "2026-12-09T16:46:37.430294562Z",
+  "updatedAt": "2026-12-09T16:46:37.430294562Z"
+}
+Created: Demo-JetStream-20261209-173603-120862-1
+{
+  "id": "7a5eb1e5-0a39-400c-8f7f-733df81147ba",
+  "title": "Demo-JetStream-20261209-173603-120862-2",
+  "done": false,
+  "createdAt": "2026-12-09T16:46:37.564167241Z",
+  "updatedAt": "2026-12-09T16:46:37.564167241Z"
+}
+Created: Demo-JetStream-20261209-173603-120862-2
+{
+  "id": "dbf13335-e9b1-4d6a-94ef-2865a09ba741",
+  "title": "Demo-JetStream-20261209-173603-120862-3",
+  "done": false,
+  "createdAt": "2026-12-09T16:46:37.684304976Z",
+  "updatedAt": "2026-12-09T16:46:37.684304976Z"
+}
+Created: Demo-JetStream-20261209-173603-120862-3
+{
+  "id": "0d50a82c-41e9-45f2-a959-634d3e75c4cc",
+  "title": "Demo-JetStream-20261209-173603-120862-4",
+  "done": false,
+  "createdAt": "2026-12-09T16:46:37.820642023Z",
+  "updatedAt": "2026-12-09T16:46:37.820642023Z"
+}
+Created: Demo-JetStream-20261209-173603-120862-4
+{
+  "id": "dac3e7be-13e7-403f-953f-14b01e536566",
+  "title": "Demo-JetStream-20261209-173603-120862-5",
+  "done": false,
+  "createdAt": "2026-12-09T16:46:38.278188374Z",
+  "updatedAt": "2026-12-09T16:46:38.278188374Z"
+}
+Created: Demo-JetStream-20261209-173603-120862-5
+
+Checking stored messages during outage...
+Information for Stream TODO_EVENTS created 2026-12-08 14:22:03
+
+                     Subjects: todo.>
+                     Replicas: 1
+                      Storage: File
+
+Options:
+
+                    Retention: Limits
+              Acknowledgments: true
+               Discard Policy: Old
+             Duplicate Window: 2m0s
+                   Direct Get: true
+  Allows Atomic Batch Publish: false
+    Allows Fast Batch Publish: false
+              Allows Counters: false
+            Allows Msg Delete: true
+       Allows Per-Message TTL: false
+                 Allows Purge: true
+             Allows Schedules: false
+               Allows Rollups: false
+
+Limits:
+
+             Maximum Messages: unlimited
+          Maximum Per Subject: unlimited
+                Maximum Bytes: 100 MiB
+                  Maximum Age: 7d0h0m0s
+         Maximum Message Size: unlimited
+            Maximum Consumers: unlimited
+
+State:
+
+                 Host Version: 2.15.3
+           Required API Level: 0 hosted at level 5
+                     Messages: 14
+                        Bytes: 5.3 KiB
+               First Sequence: 1 @ 2026-12-09 11:25:42
+                Last Sequence: 14 @ 2026-12-09 16:46:38
+             Active Consumers: 1
+           Number of Subjects: 1
+
+Information for Consumer TODO_EVENTS > ACTIVITY_SERVICE created 2026-12-08 14:24:27
+
+Configuration:
+
+                    Name: ACTIVITY_SERVICE
+               Pull Mode: true
+          Filter Subject: todo.>
+          Deliver Policy: All
+              Ack Policy: Explicit
+                Ack Wait: 30.00s
+           Replay Policy: Instant
+         Max Ack Pending: 1,000
+       Max Waiting Pulls: 512
+
+State:
+
+            Host Version: 2.15.3
+      Required API Level: 0 hosted at level 5
+  Last Delivered Message: Consumer sequence: 9 Stream sequence: 9 Last delivery: 22.21s ago
+    Acknowledgment Floor: Consumer sequence: 9 Stream sequence: 9 Last Ack: 16.57s ago
+        Outstanding Acks: 0 out of maximum 1,000
+    Redelivered Messages: 0
+    Unprocessed Messages: 5
+           Waiting Pulls: 0 of maximum 512
+
+Restoring activity-service...
+Release "todo-system" has been upgraded. Happy Helming!
+NAME: todo-system
+LAST DEPLOYED: Wed Dec  9 17:46:41 2026
+NAMESPACE: todo
+STATUS: deployed
+REVISION: 16
+DESCRIPTION: Upgrade complete
+NOTES:
+TODO system 0.1.0 — release "todo-system", revision 16, namespace "todo".
+
+Status:
+  helm status todo-system -n todo
+  kubectl -n todo get pods -l app.kubernetes.io/instance=todo-system
+
+Open the frontend:
+  NodePort 30080 on any node.
+  kind lecture cluster: http://localhost:8080
+
+Check the deployed system:
+  helm test todo-system -n todo
+deployment "todo-system-todo-service" successfully rolled out
+deployment "todo-system-activity-service" successfully rolled out
+
+Waiting for stored events to be processed...
+All test activities received.
+Information for Consumer TODO_EVENTS > ACTIVITY_SERVICE created 2026-12-08 14:24:27
+
+Configuration:
+
+                    Name: ACTIVITY_SERVICE
+               Pull Mode: true
+          Filter Subject: todo.>
+          Deliver Policy: All
+              Ack Policy: Explicit
+                Ack Wait: 30.00s
+           Replay Policy: Instant
+         Max Ack Pending: 1,000
+       Max Waiting Pulls: 512
+
+State:
+
+            Host Version: 2.15.3
+      Required API Level: 0 hosted at level 5
+  Last Delivered Message: Consumer sequence: 14 Stream sequence: 14 Last delivery: 2.88s ago
+    Acknowledgment Floor: Consumer sequence: 14 Stream sequence: 14 Last Ack: 2.27s ago
+        Outstanding Acks: 0 out of maximum 1,000
+    Redelivered Messages: 0
+    Unprocessed Messages: 0
+           Waiting Pulls: 2 of maximum 512
+
+========================================
+  FINAL BEFORE / AFTER COMPARISON
+========================================
+
+Metric                     Core NATS    JetStream
+Created tasks                      5            5
+Received activities                0            5
+Missing events                     5            0
+Delivery rate                     0%         100%
+
+Improvement: 100 percentage points
+
+RESULT: PASS
+JetStream successfully preserved all test events
+during the activity-service outage.
+
+Evidence saved to:
+../docs/evidence/demo-20261209-173603-120862
+
+Demo completed successfully!
+The system remains in JetStream mode.
